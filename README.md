@@ -2,21 +2,70 @@
 
 Cybersecurity-focused personal site for PJ Frost: a neon terminal-style shell
 with tabbed navigation, an interactive terminal, packet rain, a boot sequence and
-a hidden game, plus a few small judo easter eggs.
+a hidden game, plus a few small judo easter eggs. Live at https://pjfrost.com.
 
-This repository is the public source for the site. It's a static site with no
-build step and no CI. See [Hosting](#hosting) for how to serve it.
+It's a plain static site: no build step, no npm, no dependencies.
 
-## Run locally
+## Quick start
 
-You need Python 3.9 or newer. Nothing else: there's no npm and no build step.
+### 1. Run it on your computer
+
+You need [Git](https://git-scm.com/downloads) and Python 3.9 or newer.
 
 ```bash
+git clone https://github.com/Pajigles/Pajigles.github.io.git
+cd Pajigles.github.io
 python serve.py
 ```
 
-Then open http://127.0.0.1:5174. To change the port, copy `.env.example` to `.env`
-and set `PORT=`.
+Open http://127.0.0.1:5174. Stop the server with Ctrl+C.
+
+Why `serve.py` and not just opening `index.html`? The site uses ES modules and
+root paths like `/src/main.js`, which browsers block on `file://` pages.
+`serve.py` also makes links like `/about-me` work. To change the port, copy
+`.env.example` to `.env` and set `PORT=`.
+
+### 2. Make it your own
+
+Start from a fork so you can publish it later.
+
+1. Click **Fork** on GitHub, then rename your fork to `<your-username>.github.io`
+   (Settings → General → Repository name). That exact name is what lets
+   GitHub Pages serve it from the root, which this site requires.
+2. Edit [`src/content.js`](src/content.js). It holds all the text: your name,
+   bio, projects, links and the terminal's answers.
+3. Replace `images/pj-frost.webp` (your photo) and `images/og.png` (the
+   1200x630 link-preview image).
+4. In `index.html`, change the title and description, and the four places that
+   say `pjfrost.com`: `rel="canonical"`, `og:url`, `og:image` and
+   `twitter:image`. Use `https://<your-username>.github.io/` if you have no
+   custom domain.
+5. Copy `index.html` over `404.html` (`cp index.html 404.html`, or
+   `Copy-Item index.html 404.html` in PowerShell). Do this again whenever you
+   edit `index.html`.
+6. Delete the `CNAME` file unless you're using your own custom domain.
+
+### 3. Publish it on GitHub Pages
+
+1. Push your changes to the `main` branch of your `<your-username>.github.io` fork.
+2. In the repo go to **Settings → Pages**. Under "Build and deployment" choose
+   **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
+3. After a minute or two your site is live at
+   `https://<your-username>.github.io/`. Tick **Enforce HTTPS** once it's
+   available.
+
+**Optional: a custom domain.** Put your domain on one line in a file named
+`CNAME`, add GitHub's four A records (and `www` as a CNAME to
+`<your-username>.github.io`) at your DNS provider, then enter the domain under
+Settings → Pages. See [GitHub's guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
+
+**Good to know:** deep links such as `/about-me` work on GitHub Pages through
+`404.html`, but the server reports them with a 404 status. GitHub Pages can't
+send custom security headers; see [Hosting](#hosting).
+
+## Reference
+
+The rest of this file is reference material for people changing how the site works.
 
 ## Stack
 
