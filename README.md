@@ -34,7 +34,7 @@ Start from a fork so you can publish it later.
    GitHub Pages serve it from the root, which this site requires.
 2. Edit [`src/content.js`](src/content.js). It holds all the text: your name,
    bio, projects, links and the terminal's answers.
-3. Replace `images/pj-frost.webp` (your photo) and `images/og.png` (the
+3. Replace `images/pj-frost.webp` (your photo) and `images/og-2.png` (the
    1200x630 link-preview image).
 4. In `index.html`, change the title and description, and the four places that
    say `pjfrost.com`: `rel="canonical"`, `og:url`, `og:image` and
@@ -233,12 +233,12 @@ for unknown paths with a 404 status, and (b) set the headers above.
   Re-copy it whenever `index.html` changes (`cp index.html 404.html`).
 - The canonical link, `og:url` and `og:image` in `index.html` point at
   `https://pjfrost.com/`; change them if the site is served from another origin.
-  The preview image is `images/og.png` (1200x630).
+  The preview image is `images/og-2.png` (1200x630).
 
 ## License
 
 The code is released under the [MIT License](LICENSE). My personal content is
 not covered by it and is not licensed for reuse: the text in `src/content.js`
 (bio, experience, write-up descriptions), the photo `images/pj-frost.webp`, the
-preview image `images/og.png`, and my name and likeness. Replace all of that
+preview image `images/og-2.png`, and my name and likeness. Replace all of that
 with your own if you fork the site. The fonts keep their own licenses in `fonts/`.
