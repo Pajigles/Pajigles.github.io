@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    CSP: everything is same-origin. No inline scripts or styles, no third parties.
+    Keep in sync with serve.py (which also sends it as a header, plus
+    frame-ancestors, which a meta tag can't set). If you switch on live presence,
+    add your relay's wss:// origin to connect-src here and in .env.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+
+  <!-- Static copy for crawlers and link previews (they don't run JS). Mirrors meta in src/content.js. -->
+  <title>PJ Frost · Incident response &amp; threat intel</title>
+  <meta name="description" content="PJ Frost: cybersecurity incident manager. Incident response, cyber threat intelligence, and AI for security operations.">
+  <meta name="author" content="PJ Frost">
+  <meta name="theme-color" content="#06070b">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PJ Frost">
+  <meta property="og:title" content="PJ Frost · Incident response &amp; threat intel">
+  <meta property="og:description" content="Cybersecurity incident manager. Incident response, cyber threat intelligence, and AI for security operations.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://pjfrost.com/">
+  <meta property="og:image" content="https://pjfrost.com/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PJ Frost, cybersecurity incident manager, in a neon terminal style">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://pjfrost.com/images/og.png">
+  <meta name="twitter:title" content="PJ Frost · Incident response &amp; threat intel">
+  <meta name="twitter:description" content="Cybersecurity incident manager. Incident response, cyber threat intelligence, and AI for security operations.">
+  <link rel="canonical" href="https://pjfrost.com/">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles/site.css">
+  <link rel="modulepreload" href="/src/content.js">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="crt" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="/" aria-label="PJ Frost, home"><span class="wm-dim">~/</span><span id="wordmark">pj_frost</span><span class="wm-cursor" aria-hidden="true">_</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"></span>_menu</button>
+    <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+      <ul class="tabs">
+        <li><a class="tab" href="/">_hello</a></li>
+        <li><a class="tab" href="/about-me">_about-me</a></li>
+        <li><a class="tab" href="/projects">_projects</a></li>
+        <li><a class="tab" href="/now">_now</a></li>
+        <li class="push"><a class="tab" href="/more">_more</a></li>
+        <li><a class="tab" href="/contact-me">_contact-me</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript>
+      <div class="panel"><div class="panel-body">
+        <p>This site is rendered with JavaScript. You can still reach me on
+        <a href="https://www.linkedin.com/in/peterjfrost/" rel="noopener noreferrer">LinkedIn</a>,
+        <a href="https://github.com/Pajigles" rel="noopener noreferrer">GitHub</a> or
+        <a href="https://x.com/Pajigles" rel="noopener noreferrer">X</a>.</p>
+      </div></div>
+    </noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <span>© <span id="year">2026</span> PJ Frost<span class="ju" lang="ja" aria-hidden="true">柔</span></span>
+      <span>press <kbd>`</kbd> for a terminal · static site, no trackers</span>
+    </div>
+  </footer>
+
+  <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

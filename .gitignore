@@ -1,0 +1,26 @@
+# Secrets and local config: never commit these. Use .env.example as the template.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local tooling
+.claude/
+node_modules/
+dist/
+*.log
+lighthouse-*.json
+lighthouse-*.html
