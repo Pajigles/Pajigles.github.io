@@ -197,5 +197,5 @@ export const now = {
 
 export const meta = {
   title: "PJ Frost · Incident response & threat intel",
-  description: "PJ Frost: cybersecurity incident manager. Incident response, cyber threat intelligence, and AI for security operations.",
+  description: "Write-ups, study notes, certifications and community work from an incident responder.",
 };
