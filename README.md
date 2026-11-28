@@ -159,3 +159,11 @@ for unknown paths with a 404 status, and (b) set the headers above.
 - The canonical link, `og:url` and `og:image` in `index.html` point at
   `https://pjfrost.com/`; change them if the site is served from another origin.
   The preview image is `images/og.png` (1200x630).
+
+## License
+
+The code is released under the [MIT License](LICENSE). My personal content is
+not covered by it and is not licensed for reuse: the text in `src/content.js`
+(bio, experience, write-up descriptions), the photo `images/pj-frost.webp`, the
+preview image `images/og.png`, and my name and likeness. Replace all of that
+with your own if you fork the site. The fonts keep their own licenses in `fonts/`.
