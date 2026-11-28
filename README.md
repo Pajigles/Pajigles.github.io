@@ -63,6 +63,47 @@ Settings → Pages. See [GitHub's guide](https://docs.github.com/en/pages/config
 `404.html`, but the server reports them with a 404 status. GitHub Pages can't
 send custom security headers; see [Hosting](#hosting).
 
+## Security hygiene
+
+What the site does and doesn't do about security. It's a static site, so there's
+no server, database or login to attack. The main risks are code injected into the
+page and what the browser is allowed to load.
+
+- **No dependencies, no secrets.** There's no npm, build step or third-party
+  code to compromise. `.env` is git-ignored and `.env.example` is the template.
+  The optional dev checks below use `npx` with pinned versions and install
+  nothing into the project.
+- **Same-origin only.** The browser makes no third-party requests: no
+  analytics, no CDNs, no external fonts. The only things it loads come from the
+  site itself.
+- **Content-Security-Policy.** `index.html` sets a CSP in a `<meta>` tag:
+  `default-src 'self'`, no inline scripts or styles, `connect-src 'self'`,
+  `object-src 'none'`, `base-uri 'self'` and `form-action 'none'`. On GitHub
+  Pages this meta tag is the main protection, and the `Referrer-Policy:
+  no-referrer` is also set through a `<meta>` tag.
+- **Headers GitHub Pages can't send.** A `<meta>` tag can't set
+  `frame-ancestors`, `X-Content-Type-Options`, `Permissions-Policy` or the
+  COOP/CORP headers, and GitHub Pages can't set custom headers. So the live site
+  does **not** send these. `serve.py` sends the full set for local use, and
+  `_headers` holds the same set for hosts that read it (Cloudflare Pages, Netlify)
+  or for a CDN placed in front of the site.
+- **No markup injection.** The page is built with `createElement` and
+  `textContent` only, never `innerHTML`, `eval` or similar, so anything typed
+  into the terminal or placed in a URL is shown as plain text. A spot check on
+  2026-11-27 with script tags, `<img onerror>`, `<svg onload>`, `javascript:`
+  URLs, prototype keys (`__proto__`, `constructor`), path traversal and template
+  strings found nothing that ran.
+- **Links.** Every external link uses `rel="noopener noreferrer"`, and links
+  rendered by the site open in a new tab. The JavaScript-off fallback links in
+  `index.html` use the same `rel` but open in the same tab.
+- **Storage.** The site sets no cookies. It keeps a few small preferences in
+  your own browser (theme and effects on/off, the Snake high score, and a flag
+  that you've seen the boot sequence) and never sends them anywhere.
+- **Contact info.** Limited to public profile links (LinkedIn, GitHub, X), with
+  no email or phone number.
+- **Live presence is off.** The CSP blocks any outside connection until you
+  deliberately configure a relay (see [Live presence](#live-presence-optional-off-by-default)).
+
 ## Reference
 
 The rest of this file is reference material for people changing how the site works.
@@ -131,21 +172,6 @@ There are a few hidden commands and at least one other secret. Go poke around.
 - Overlays (terminal, game) are modal: the rest of the page is `inert`, Esc
   closes them, and focus is restored afterwards.
 - All palette pairs meet WCAG AA in all three skins (lowest is 6.3:1).
-
-## Security hygiene
-
-- No dependencies to pin and no secrets. `.env` is git-ignored and
-  `.env.example` is the template.
-- CSP is `default-src 'self'`, with no inline scripts or styles and no third
-  parties. It's set as a `<meta>` in `index.html`. `serve.py` also sends it as
-  a header, plus `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy:
-  no-referrer`, a restrictive `Permissions-Policy` and COOP/CORP. Copy these
-  headers to whatever host serves the site.
-- The DOM is built with `createElement` and `textContent` only, never
-  `innerHTML`, so the terminal and the 404 path can't inject markup.
-- Every external link uses `target="_blank" rel="noopener noreferrer"`.
-- Contact info is limited to public profile links (LinkedIn, GitHub, X), with no
-  email or phone number.
 
 ## Checks (optional, need Node.js)
 
