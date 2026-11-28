@@ -92,7 +92,6 @@ function intro(animate) {
     h("h1", { id: "hero-name", class: "hero-name glitch", "data-text": profile.name }, profile.name),
     h("p", { class: "hero-title" }, profile.title),
     h("p", { class: "hero-summary" }, profile.summary),
-    h("p", { class: "hero-motto" }, profile.motto),
     h("div", { class: "btn-row" },
       routeLink("/about-me", "_about-me", { class: "btn" }),
       routeLink("/projects", "_projects", { class: "btn" }),

@@ -486,8 +486,6 @@ main:focus { outline: none; }
 }
 .hero-title { font-family: var(--mono); font-size: clamp(1rem, 2.4vw, 1.25rem); color: var(--c1); }
 .hero-summary { max-width: 60ch; font-size: 1.08rem; }
-.hero-motto { font-family: var(--mono); color: var(--muted); font-size: 14px; }
-.hero-motto::before { content: "// "; color: var(--c2); }
 .reveal { animation: rise 0.5s ease both; }
 
 /* glitch title */

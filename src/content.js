@@ -35,7 +35,6 @@ export const profile = {
   handle: "@pajigles",
   title: "Cybersecurity incident manager",
   summary: "Incident response, cyber threat intelligence, and AI for security operations.",
-  motto: "Maximum efficiency, minimum effort.",
 };
 
 /** Bio paragraphs for the dossier on _about-me. */
