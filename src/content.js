@@ -34,7 +34,7 @@ export const profile = {
   /** Same handle on most platforms. */
   handle: "@pajigles",
   title: "Cybersecurity incident manager",
-  summary: "Incident response, cyber threat intelligence, and AI for security operations.",
+  summary: "Incident response and AI for security operations.",
 };
 
 /** Bio paragraphs for the dossier on _about-me. */
@@ -196,6 +196,6 @@ export const now = {
 };
 
 export const meta = {
-  title: "PJ Frost · Incident response & threat intel",
+  title: "PJ Frost · Cybersecurity incident manager",
   description: "Write-ups, study notes, certifications and community work from an incident responder.",
 };

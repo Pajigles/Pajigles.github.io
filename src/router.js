@@ -1,6 +1,6 @@
 // @ts-check
 import { h, announce } from "./lib/dom.js";
-import { profile } from "./content.js";
+import { profile, meta } from "./content.js";
 import * as hello from "./pages/hello.js";
 import * as about from "./pages/about.js";
 import * as projects from "./pages/projects.js";
@@ -55,7 +55,7 @@ function render(path, opts = {}) {
   cleanup = typeof result === "function" ? result : null;
 
   const label = route ? route.label : "_404";
-  document.title = route?.path === "/" ? `${profile.name} · ${profile.title}` : `${label} · ${profile.name}`;
+  document.title = route?.path === "/" ? meta.title : `${label} · ${profile.name}`;
   updateTabs(route?.path ?? "");
   // Fire before moving focus: the terminal overlay closes (and un-inerts the page) on this.
   window.dispatchEvent(new CustomEvent("app:routechange", { detail: { path: route?.path ?? null } }));
